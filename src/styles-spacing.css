@@ -1,0 +1,90 @@
+/*
+  One vertical rhythm for the whole site (loaded last, so it overrides older per-section values).
+
+  Benchmarked on live stores at 1440px, measuring content-to-content gaps between sections:
+  Gymshark ~80px, Tynor ~77px, Allbirds ~50px, Frido ~150px. LP uses much larger display type,
+  so light sections sit a little roomier than that (~115px between them on desktop, ~80px on
+  phones), and the coloured bands get a bit more air inside so their big headlines can breathe.
+*/
+:root {
+  --sec: clamp(40px, 4.9vw, 70px);        /* top/bottom padding of a regular section (70px from ~1430px wide) */
+  --sec-band: clamp(56px, 5.6vw, 84px);   /* inside coloured bands (blue / navy) */
+  --sec-head: clamp(26px, 2.6vw, 36px);   /* section heading → its content */
+  --sec-end: calc(var(--sec) * 1.4);      /* last section before the footer */
+}
+
+/* shared */
+.sec-top { margin-bottom: var(--sec-head); }
+.center { margin-top: 40px; }
+
+/* ---------- home ---------- */
+.cats { padding: var(--sec) 0; }
+.statement { padding: var(--sec-band) 0; }
+.latest { padding: var(--sec) 0; }
+.reels { padding: var(--sec) 0; }
+.reels-stage { margin-top: 28px; }
+.reels-dots { margin-top: 24px; }
+.pain { padding: var(--sec-band) 0 calc(var(--sec-band) + 40px); }   /* +40: best sellers card overlaps it */
+.acts { padding: var(--sec) 0; }
+.more-sports { margin-top: 32px; }
+.mk { margin-top: 0; }
+.mk-sticky { padding: var(--sec-band) 0; gap: 22px; }
+.journal { padding: var(--sec) 0; }
+.values { padding: var(--sec-band) 0 calc(var(--sec-band) + 40px); }     /* +40: footer tucks over it */
+.nums { padding-bottom: 44px; }
+.vals { margin-top: 44px; }
+
+/* ---------- footer ---------- */
+.ftr { padding-top: var(--sec-band); }
+.ftr-usp { padding-bottom: 52px; }
+.ftr-cta { padding-bottom: 52px; }
+.ftr-cols { padding-top: 44px; }
+
+/* ---------- categories / collection / product ---------- */
+.cp-hero { padding-bottom: 36px; }
+.cgroup { padding: 20px 0 40px; }
+.cats-page { padding-bottom: var(--sec); }
+.col-more { padding-top: var(--sec); padding-bottom: var(--sec-end); }
+.lm { margin-top: 44px; }
+.pdp { padding-bottom: var(--sec); }
+.pdp-more, .hl, .faq { padding-top: var(--sec); }
+
+/* ---------- blog & article ---------- */
+.bl-hero { padding: 32px 0 44px; }
+.bl-head { margin-bottom: 36px; }
+.bl-list { padding: 12px 0 var(--sec-end); }
+.help-band { padding-bottom: var(--sec-end); }
+.ar-hero { padding-bottom: 36px; }
+.ar-body { padding-top: var(--sec); padding-bottom: 28px; }
+.ar-next { margin-top: var(--sec); }
+.ar-rel { padding: var(--sec) 0 var(--sec-end); }
+
+/* ---------- about ---------- */
+.ab-stats { padding: var(--sec) 0; }
+.ab-story { padding: var(--sec) 0; }
+.ab-mission { padding: calc(var(--sec-band) * 1.15) 0; }
+.ab-team { padding: var(--sec) 0; }
+.ab-why { padding: var(--sec-band) 0; }
+.ab-ranges { padding-bottom: var(--sec-end); }
+
+/* ---------- contact & policies ---------- */
+.ct-hero { padding: 32px 0 48px; }
+.ct-main { padding-bottom: var(--sec-end); }
+.pol-hero { padding: 32px 0 36px; }
+.pol-body { padding-bottom: var(--sec); }
+.pol-more { padding-bottom: var(--sec-end); }
+
+@media (max-width: 900px) {
+  .ar-body { padding-top: 32px; }
+  .ftr-usp { padding-bottom: 40px; }
+  .ftr-cta { padding-bottom: 40px; }
+}
+
+/* Two light (page-background) sections in a row share one gap instead of stacking both
+   paddings: the second one starts close to the first (~90px apart on desktop, ~50px on
+   phones) while sections with a different background keep the full spacing. */
+:root { --sec-join: calc(var(--sec) * 0.3); }
+:is(.cats, .reels, .acts, .journal, .ab-stats, .ab-story, .ab-team, .ab-why, .ab-ranges, .bl-list, .ar-rel, .col-more, .ct-main, .pol-more)
+  + :is(.cats, .reels, .acts, .journal, .ab-stats, .ab-story, .ab-team, .ab-why, .ab-ranges, .bl-list, .ar-rel, .col-more, .ct-main, .pol-more) {
+  padding-top: var(--sec-join);
+}

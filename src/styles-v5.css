@@ -1,0 +1,44 @@
+/* v5 — "Shop the look" glass panel on every hero banner */
+.look { position: absolute; left: 0; right: 0; bottom: calc(3.5vh + 46px); display: flex; justify-content: flex-end; z-index: 3; pointer-events: none; will-change: transform, opacity; }
+.look-panel { pointer-events: auto; width: min(620px, 100%); background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 28px; padding: 14px; box-shadow: 0 40px 80px -30px rgba(5, 14, 40, 0.6); }
+.look-head { display: flex; align-items: center; gap: 10px; color: #fff; padding: 2px 6px 12px; font-size: 0.85rem; }
+.look-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: lookping 1.8s infinite; }
+@keyframes lookping { 0% { box-shadow: 0 0 0 0 rgba(225, 63, 63, 0.7); } 70%, 100% { box-shadow: 0 0 0 10px rgba(225, 63, 63, 0); } }
+.look-head b { font-weight: 700; letter-spacing: 0.02em; }
+.look-n { opacity: 0.7; }
+.look-all { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; font-weight: 700; color: #fff; transition: color 0.3s; }
+.look-all:hover { color: var(--red); }
+.look-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.look-card { display: flex; flex-direction: column; background: #fff; border-radius: 20px; padding: 8px; color: var(--navy); transition: translate 0.5s var(--ease), box-shadow 0.4s; will-change: transform, opacity; min-width: 0; }
+.look-card:hover { translate: 0 -6px; box-shadow: 0 24px 40px -20px rgba(5, 14, 40, 0.55); }
+.lc-img { position: relative; aspect-ratio: 1 / 0.85; border-radius: 14px; background: var(--paper); overflow: hidden; }
+.lc-img img { width: 100%; height: 100%; object-fit: contain; padding: 8%; mix-blend-mode: multiply; transition: transform 0.7s var(--ease); }
+.look-card:hover .lc-img img { transform: scale(1.08); }
+.lc-img em { position: absolute; left: 8px; top: 8px; font-style: normal; background: var(--red); color: #fff; font-size: 0.68rem; font-weight: 700; padding: 4px 8px; border-radius: 99px; }
+.lc-body { display: grid; gap: 2px; padding: 10px 4px 2px; }
+.lc-code { font-size: 0.66rem; font-weight: 700; color: var(--blue); letter-spacing: 0.08em; text-transform: uppercase; }
+.lc-name { font-weight: 600; font-size: 0.84rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+.lc-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.lc-row b { font-size: 0.95rem; }
+.lc-row s { color: var(--mute); font-size: 0.72rem; }
+.lc-row i { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--ice); display: grid; place-items: center; flex: none; transition: background 0.3s, color 0.3s, transform 0.4s var(--ease); }
+.look-card:hover .lc-row i { background: var(--red); color: #fff; transform: rotate(-45deg); }
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .lc-img { aspect-ratio: 1 / 0.66; }
+  .lc-code { display: none; }
+  .look-panel { width: min(560px, 100%); }
+}
+@media (max-width: 900px) {
+  .hero-cap-side p { display: none; }
+  .look { bottom: calc(3.5vh + 62px); }
+  .look-panel { width: 100%; padding: 10px; border-radius: 22px; }
+  .look-head { padding-bottom: 8px; font-size: 0.8rem; }
+  .look-n { display: none; }
+  .look-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scrollbar-width: none; }
+  .look-row::-webkit-scrollbar { display: none; }
+  .lc-img { aspect-ratio: 1 / 0.75; }
+  .lc-code { display: none; }
+  .lc-name { font-size: 0.76rem; }
+  .lc-row s { display: none; }
+}
