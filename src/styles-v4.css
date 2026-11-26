@@ -151,7 +151,6 @@
 .pain .mini img { background: #fff; border-radius: 10px; }
 .pain .mini small { color: rgba(255, 255, 255, 0.65); }
 .pi-auto { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; color: rgba(255, 255, 255, 0.55); }
-.pi-auto i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.4s infinite; }
 @keyframes blink { 50% { opacity: 0.2; } }
 
 /* how we make it */

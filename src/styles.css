@@ -31,7 +31,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .small { font-size: 0.8rem; }
 .center { display: flex; justify-content: center; margin-top: 56px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; font: 700 0.74rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
-.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
 .mega-type { margin: 0; font: 400 clamp(3.4rem, 11vw, 11.5rem)/0.88 var(--display); text-transform: uppercase; color: var(--navy); }
 .mega-type.light { color: var(--white); }
 .title-xl { margin: 0; font: 400 clamp(2.4rem, 4.6vw, 4.6rem)/0.95 var(--display); text-transform: uppercase; text-wrap: balance; }

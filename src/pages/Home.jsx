@@ -26,7 +26,6 @@ function Look({ s, i, panelRef, cardRefs }) {
     <div className="look wrap" ref={panelRef} style={{ opacity: 0, visibility: "hidden" }}>
       <div className="look-panel">
         <div className="look-head">
-          <span className="look-dot" aria-hidden="true" />
           <b>Shop the look</b>
           <span className="look-n">{s.look.length} picks</span>
           <a href={colHref(s.href)} className="look-all">View all <Arrow /></a>

@@ -105,7 +105,7 @@ export default function PainMap() {
             )}
           </div>
           <Pill href={colHref(z)}>Shop {zone.label.toLowerCase()}</Pill>
-          {auto && <p className="pi-auto"><i /> Auto-tour · {finePointer ? "hover" : "tap an area"} to take over</p>}
+          {auto && <p className="pi-auto">Auto-tour · {finePointer ? "hover" : "tap an area"} to take over</p>}
         </div>
       </div>
     </section>
