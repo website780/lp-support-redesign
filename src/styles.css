@@ -329,6 +329,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pdp { padding: 24px 0 120px; }
 .crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--mute); margin-bottom: 22px; }
 .crumbs a:hover { color: var(--navy); }
+.crumbs a { display: inline-block; padding-block: 8px; margin-block: -8px; }
 .pdp-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: start; }
 .pdp-gallery { position: sticky; top: 96px; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
 .thumbs { display: grid; gap: 10px; align-content: start; }

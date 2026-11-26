@@ -25,7 +25,7 @@
 .reels-stage { margin-top: 28px; }
 .reels-dots { margin-top: 24px; }
 .pain { padding: var(--sec-band) 0 calc(var(--sec-band) + 40px); }   /* +40: best sellers card overlaps it */
-.acts { padding: var(--sec) 0; }
+.acts { padding: var(--sec) 0 var(--sec-band); }   /* ends on the navy finder bar right above the navy Make band: a little more air */
 .more-sports { margin-top: 32px; }
 .mk { margin-top: 0; }
 .mk-sticky { padding: var(--sec-band) 0; gap: 22px; }
