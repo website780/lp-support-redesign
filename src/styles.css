@@ -51,8 +51,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* announce */
 .announce { background: var(--navy); color: #fff; overflow: hidden; font: 600 0.78rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 11px 0; }
 .announce-track { display: flex; width: max-content; animation: tick 40s linear infinite; }
-.announce-track span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; }
-.announce-track i { color: var(--red); font-style: normal; font-size: 0.6rem; }
+.announce-track span { display: inline-flex; align-items: center; gap: 8px; padding-right: 48px; }
+.announce-track svg { flex: none; color: rgba(255, 255, 255, 0.65); }
 @keyframes tick { to { transform: translateX(-33.333%); } }
 
 /* header */

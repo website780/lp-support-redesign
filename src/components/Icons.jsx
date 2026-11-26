@@ -14,6 +14,7 @@ const P = {
   menu: "M4 7h16M4 12h16M4 17h16",
   close: "M6 6l12 12M18 6L6 18",
   chev: "M9 6l6 6-6 6",
+  tag: "M3 4v7l9.5 9.5a1.5 1.5 0 0 0 2.1 0l5.9-5.9a1.5 1.5 0 0 0 0-2.1L11 3H4a1 1 0 0 0-1 1zM7.5 7.5h.01",
 };
 export default function Icon({ n, size = 20, stroke = 1.7, className = "" }) {
   return (

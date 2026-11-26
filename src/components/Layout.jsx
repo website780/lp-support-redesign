@@ -28,11 +28,12 @@ export function Pill({ href, children, tone = "red", onClick, target, className 
 }
 
 export function Announce() {
-  const items = ["Free shipping across India", "Extra 10% off across the range", "Ships within 24–48 hours", "100% genuine UK-engineered LP", "7-day easy returns"];
+  // each offer gets a small line icon that says what it is, instead of a dot between them
+  const items = [["truck", "Free shipping across India"], ["tag", "Extra 10% off across the range"], ["clock", "Ships within 24–48 hours"], ["shield", "100% genuine UK-engineered LP"], ["return", "7-day easy returns"]];
   return (
     <div className="announce" aria-label="Offers">
       <div className="announce-track">
-        {[...items, ...items, ...items].map((t, i) => <span key={i}>{t}<i>●</i></span>)}
+        {[...items, ...items, ...items].map(([ic, t], i) => <span key={i}><Icon n={ic} size={15} />{t}</span>)}
       </div>
     </div>
   );
