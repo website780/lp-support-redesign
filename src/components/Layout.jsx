@@ -161,7 +161,7 @@ export function Header({ page, count, savedCount = 0, onCart, onSearch, onSaved 
             <a href="#/categories" className="hdr-cats" onPointerEnter={() => openMega(null)} aria-label="All categories" title="All categories"><Icon n="grid" size={16} /> <span className="hdr-cats-t">All categories</span></a>
             {MENU.map((m) => (
               <a key={m.h} href={colHref(m.h)} className={mega === m.h ? "on" : ""} onPointerEnter={() => openMega(m.h)} onMouseEnter={() => openMega(m.h)} onFocus={() => setMega(m.h)} aria-expanded={mega === m.h}>
-                {CAT[m.h].t.replace("Sports ", "")} <span className="chev" aria-hidden="true">▾</span>
+                {CAT[m.h].t.replace("Sports ", "")} <svg className="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
               </a>
             ))}
             <a href="#/blog" className={"hdr-x" + (page === "blog" || page === "article" ? " on" : "")} onPointerEnter={() => openMega(null)}>Blogs</a>

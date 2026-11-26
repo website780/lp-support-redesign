@@ -65,7 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hdr-nav { display: flex; gap: 4px; justify-content: center; }
 .hdr-nav > * { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 16px; border-radius: 99px; font-weight: 600; font-size: 0.93rem; transition: background 0.3s; }
 .hdr-nav > *:hover, .hdr-nav > .on { background: #fff; }
-.chev { font-size: 0.65rem; transition: rotate 0.3s; }
+.chev { flex: none; margin-right: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.3s; }
 .hdr-nav .on .chev { rotate: 180deg; }
 .hdr-act { display: flex; gap: 10px; align-items: center; }
 .hdr-search { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 16px; border-radius: 99px; background: #fff; color: var(--mute); font-size: 0.9rem; min-width: 230px; border: 1px solid var(--line); transition: border-color 0.3s; }
