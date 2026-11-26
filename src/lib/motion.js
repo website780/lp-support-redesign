@@ -9,6 +9,17 @@ export const finePointer =
   typeof matchMedia !== "undefined" && matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 let lenis = null;
+
+/* true when the event happened inside something that moves sideways: a horizontally scrollable
+   row (sliders, chip rows) or a carousel that handles swipes itself (marked data-hswipe) */
+function overSidewaysRow(event) {
+  for (const n of event.composedPath()) {
+    if (!(n instanceof HTMLElement) || n === document.body) break;
+    if (n.hasAttribute("data-hswipe")) return true;
+    if (n.scrollWidth > n.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return true;
+  }
+  return false;
+}
 export function initMotion() {
   addEventListener(
     "pointermove",
@@ -21,7 +32,14 @@ export function initMotion() {
     { passive: true }
   );
   if (!reduced && !lenis) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = new Lenis({
+      lerp: 0.09,
+      smoothWheel: true,
+      // A two-finger sideways swipe on a MacBook trackpad always carries a little vertical movement,
+      // so Lenis would treat it as page scroll and block it. When the swipe is mostly sideways and
+      // the pointer is over a row that moves sideways, leave the event to that row.
+      virtualScroll: ({ deltaX, deltaY, event }) => !(event.type === "wheel" && Math.abs(deltaX) > Math.abs(deltaY) && overSidewaysRow(event)),
+    });
     lenis.on("scroll", (e) => {
       scroll.v = e.velocity;
       if (e.direction) scroll.dir = e.direction;

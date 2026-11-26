@@ -224,3 +224,7 @@ body:has(.sticky-buy.show) .wa { bottom: calc(96px + env(safe-area-inset-bottom,
 }
 /* the "added to cart" note isn't needed while the basket (which shows the item) is open, and would cover Checkout */
 body:has(.drawer-wrap.open) .toast { opacity: 0; visibility: hidden; }
+
+/* swiping past the end of a row (or sideways over the page) never turns into the browser's back/forward gesture */
+html, body { overscroll-behavior-x: none; }
+.sl-track, .look-row, .tabs, .pain-list, .cchips, .bl-areas, .pol-tabs, .search-trend, .reels-stage { overscroll-behavior-x: contain; }

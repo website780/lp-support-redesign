@@ -30,6 +30,27 @@ export default function Reels() {
 
   const go = (d) => setA((x) => (x + d + N) % N);
 
+  // trackpad: a sideways two-finger swipe moves one reel; the swipe's momentum tail is ignored
+  // until the fingers stop (no wheel events for a moment), so one swipe never skips two reels
+  const stage = useRef();
+  const swipe = useRef({ sum: 0, last: 0, locked: false });
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // mostly vertical: the page scrolls
+      e.preventDefault();
+      const s = swipe.current, now = performance.now();
+      if (now - s.last > 180) { s.sum = 0; s.locked = false; }
+      s.last = now;
+      if (s.locked) return;
+      s.sum += e.deltaX;
+      if (Math.abs(s.sum) > 50) { go(s.sum > 0 ? 1 : -1); s.locked = true; }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
     io.observe(sec.current);
@@ -86,7 +107,7 @@ export default function Reels() {
         </div>
       </div>
 
-      <div className="reels-stage" onPointerDown={down} onPointerUp={up} onPointerLeave={() => (drag.current.on = false)}>
+      <div className="reels-stage" ref={stage} data-hswipe onPointerDown={down} onPointerUp={up} onPointerLeave={() => (drag.current.on = false)}>
         <span className="reels-glow" aria-hidden="true" />
         {REELS.map((r, i) => {
           const d = wrap(i - a);
