@@ -84,7 +84,7 @@ function MegaPanel({ group, close }) {
 }
 
 /* ---------------- Mobile drawer ---------------- */
-function MobileMenu({ open, close, onSaved, savedCount = 0 }) {
+function MobileMenu({ open, close }) {
   const [sec, setSec] = useState("body-protection");
   return (
     <div className={"mnav" + (open ? " open" : "")} aria-hidden={!open}>
@@ -114,7 +114,6 @@ function MobileMenu({ open, close, onSaved, savedCount = 0 }) {
           </div>
         ))}
         <div className="mnav-links">
-          <button className="mnav-saved" onClick={() => { close(); onSaved(); }}>Saved{savedCount > 0 ? ` (${savedCount})` : ""}</button>
           <a href="#/blog" onClick={close}>Blogs</a>
           <a href="#/about" onClick={close}>About LP</a>
           <a href="#/contact" onClick={close}>Contact us</a>
@@ -186,7 +185,7 @@ export function Header({ page, count, savedCount = 0, onCart, onSearch, onSaved 
             .mega-clip runs the reveal animation, so the pointer never "falls through" mid-reveal */}
         <div className="mega" aria-hidden={!mega}><div className="mega-clip">{g && <MegaPanel group={g} close={() => setMega(null)} />}</div></div>
       </header>
-      <MobileMenu open={mob} close={() => setMob(false)} onSaved={onSaved} savedCount={savedCount} />
+      <MobileMenu open={mob} close={() => setMob(false)} />
     </>
   );
 }
@@ -330,7 +329,7 @@ export function SavedDrawer({ open, onClose }) {
       <div className="drawer-scrim" onClick={onClose} />
       <aside className="drawer" role="dialog" aria-label="Saved products" data-lenis-prevent>
         <div className="drawer-head">
-          <h3>Saved <small className="drawer-n">{list.length}</small></h3>
+          <h3>Saved {list.length > 0 && <small className="drawer-n">{list.length}</small>}</h3>
           <button onClick={onClose} className="drawer-x" aria-label="Close saved"><Icon n="close" size={18} /></button>
         </div>
         {list.length === 0 ? (

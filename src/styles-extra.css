@@ -163,7 +163,6 @@ body:has(.sticky-buy.show) .wa { bottom: calc(96px + env(safe-area-inset-bottom,
 
 /* header: menu items never wrap */
 .hdr-nav > * { white-space: nowrap; }
-.mnav-links .mnav-saved { padding: 10px 4px; font: inherit; font-weight: 600; text-align: left; color: inherit; }
 
 /* search: on phones the trending chips scroll sideways in one line */
 @media (max-width: 700px) {
@@ -210,8 +209,6 @@ body:has(.sticky-buy.show) .wa { bottom: calc(96px + env(safe-area-inset-bottom,
 .faq-card .acc > button { color: #fff; }
 .faq-card .acc-in { color: rgba(255, 255, 255, 0.75); }
 .faq-card .acc:last-child { border-bottom: 0; }
-.pdp-more + .pdp-more { padding-top: calc(var(--sec) * 0.7); }
-.pdp-more + .pdp-more::before { content: ""; display: block; height: 1px; margin-bottom: calc(var(--sec) * 0.7); background: var(--line); }
 @media (max-width: 760px) { .faq-card { border-radius: 24px; padding: 26px 20px 8px; } }
 
 /* journal on tablets: the first article leads across the width, the other two sit side by side */
@@ -220,3 +217,10 @@ body:has(.sticky-buy.show) .wa { bottom: calc(96px + env(safe-area-inset-bottom,
   .posts .post:first-child { grid-column: 1 / -1; }
   .posts .post:first-child .post-img { aspect-ratio: 16 / 9; }
 }
+
+/* phones: the basket and saved drawers fill the screen edge to edge instead of floating with thin gaps */
+@media (max-width: 600px) {
+  .drawer { inset: 0; width: 100%; border-radius: 0; padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+/* the "added to cart" note isn't needed while the basket (which shows the item) is open, and would cover Checkout */
+body:has(.drawer-wrap.open) .toast { opacity: 0; visibility: hidden; }

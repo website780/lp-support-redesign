@@ -34,15 +34,6 @@ function Acc({ title, children, open: o = false, icon }) {
   );
 }
 
-function recent(handle) {
-  try {
-    const list = JSON.parse(sessionStorage.getItem("lp-recent") || "[]").filter((h) => h !== handle && PRODUCTS[h]);
-    sessionStorage.setItem("lp-recent", JSON.stringify([handle, ...list].slice(0, 8)));
-    return list.slice(0, 4);
-  } catch {
-    return [];
-  }
-}
 
 function businessDays(n) {
   const d = new Date();
@@ -63,7 +54,6 @@ export default function Product({ handle, onAdd, openCart }) {
   const [sticky, setSticky] = useState(false);
   const [needSize, setNeedSize] = useState(false);
   const [guide, setGuide] = useState(false);
-  const [rv, setRv] = useState([]);
   const buy = useRef();
   const zoom = useRef();
 
@@ -71,7 +61,6 @@ export default function Product({ handle, onAdd, openCart }) {
     setImg(0); setQty(1); setPinMsg(""); setNeedSize(false);
     const first = PRODUCTS[handle]?.sizes.find((s) => s.ok);
     setSize(PRODUCTS[handle]?.sizes.length === 1 ? first?.v : null);
-    setRv(recent(handle));
   }, [handle]);
   useEffect(() => {
     if (!buy.current) return;
@@ -236,12 +225,6 @@ export default function Product({ handle, onAdd, openCart }) {
         <section className="pdp-more wrap">
           <div className="sec-top"><h2 className="title-xl">You may also like</h2>{cat && <Pill href={colHref(p.primary)} tone="navy">All {cat.t}</Pill>}</div>
           <div className="grid">{related.map((r, i) => <ProductCard key={r.h} p={r} onAdd={onAdd} style={{ "--i": i }} />)}</div>
-        </section>
-      )}
-      {rv.length > 0 && (
-        <section className="pdp-more wrap">
-          <div className="sec-top"><h2 className="title-xl">Recently viewed</h2></div>
-          <div className="grid">{rv.map((h, i) => <ProductCard key={h} p={PRODUCTS[h]} onAdd={onAdd} style={{ "--i": i }} />)}</div>
         </section>
       )}
 
