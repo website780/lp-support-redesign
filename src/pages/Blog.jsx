@@ -2,10 +2,9 @@ import { useMemo, useRef, useState } from "react";
 import { POSTS, POST, KINDS, AREA_LABEL, fmtDate } from "../data/content";
 import { CAT, productsIn, BEST, inr } from "../data/store";
 import { colHref, productHref, postHref, scrollToEl } from "../lib/router";
-import { useRaf, passOf, clamp, finePointer, reduced } from "../lib/motion";
+import { useRaf, passOf, clamp } from "../lib/motion";
 import { Pill, Arrow } from "../components/Layout";
 import Icon from "../components/Icons";
-import Count from "../components/Count";
 import Slider from "../components/Slider";
 
 /* ---------------- shared card ---------------- */
@@ -24,17 +23,6 @@ export function PostCard({ p, i = 0, big = false }) {
   );
 }
 
-/* a "Read" bubble that follows the pointer over an image */
-function useCursorBadge() {
-  const ref = useRef();
-  const move = (e) => {
-    if (!finePointer || reduced || !ref.current) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    ref.current.style.translate = `${e.clientX - r.left}px ${e.clientY - r.top}px`;
-  };
-  return [ref, move];
-}
-
 /* ---------------- blog index ---------------- */
 const STEP = 12;
 export function BlogIndex() {
@@ -42,9 +30,6 @@ export function BlogIndex() {
   const [area, setArea] = useState(null);
   const [q, setQ] = useState("");
   const [n, setN] = useState(STEP);
-  const [badge, moveBadge] = useCursorBadge();
-  const head = useRef();
-  const featImg = useRef();
 
   const areas = useMemo(() => {
     const c = {};
@@ -56,53 +41,15 @@ export function BlogIndex() {
     const s = q.trim().toLowerCase();
     return POSTS.filter((p) => (kind === "All" || p.kind === kind) && (!area || p.area === area) && (!s || (p.t + " " + p.desc).toLowerCase().includes(s)));
   }, [kind, area, q]);
-  const feat = POSTS[0];
-  const grid = filtered ? list : list.slice(1);
-
-  useRaf(() => {
-    if (!head.current || !featImg.current) return;
-    const p = clamp(scrollY / 600);
-    head.current.style.transform = `translate3d(0, ${p * 60}px, 0)`;
-    head.current.style.opacity = 1 - p * 0.6;
-    featImg.current.style.transform = `scale(${1.12 - passOf(featImg.current.parentNode) * 0.12})`;
-  });
+  const grid = list;
 
   const pick = (fn) => { fn(); setN(STEP); };
 
   return (
     <div className="bl">
-      <section className="bl-hero">
-        <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><span>Blogs</span></nav>
-          <div className="bl-head" ref={head}>
-            <h1 className="mega-type"><span>The LP</span><span>Journal</span></h1>
-            <div className="bl-head-side">
-              <p>Plain-English advice on braces, injuries and recovery from the LP Support team.</p>
-              <div className="bl-stats">
-                <span><Count to={POSTS.length} /> articles</span>
-                <span><Count to={KINDS.length} dur={900} /> topics</span>
-              </div>
-            </div>
-          </div>
-
-          <a href={postHref(feat.h)} className="bl-feat">
-            <span className="bl-feat-img" onPointerMove={moveBadge}>
-              <img ref={featImg} src={feat.img} alt="" />
-              <span className="bl-cursor" ref={badge} aria-hidden="true">Read</span>
-            </span>
-            <span className="bl-feat-body">
-              <span className="bl-new">Latest article</span>
-              <span className="pc-meta">{fmtDate(feat.date)} <i /> {feat.mins} min read <i /> {feat.kind}</span>
-              <span className="bl-feat-t">{feat.t}</span>
-              <span className="bl-feat-d">{feat.desc}</span>
-              <span className="bl-read">Read article <Arrow /></span>
-            </span>
-          </a>
-        </div>
-      </section>
-
       <section className="bl-list">
         <div className="wrap">
+          <h1 className="sr">The LP Journal</h1>
           <div className="bl-bar">
             <div className="tabs" role="tablist" aria-label="Topic">
               {["All", ...KINDS].map((k) => (

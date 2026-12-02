@@ -50,9 +50,7 @@
 .pdp-more, .hl, .faq { padding-top: var(--sec); }
 
 /* ---------- blog & article ---------- */
-.bl-hero { padding: 32px 0 44px; }
-.bl-head { margin-bottom: 36px; }
-.bl-list { padding: 12px 0 var(--sec-end); }
+.bl-list { padding: 32px 0 var(--sec-end); }
 .help-band { padding-bottom: var(--sec-end); }
 .ar-hero { padding-bottom: 36px; }
 .ar-body { padding-top: var(--sec); padding-bottom: 28px; }
