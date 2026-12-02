@@ -8,16 +8,15 @@ import Icon from "../components/Icons";
 import Slider from "../components/Slider";
 
 /* ---------------- shared card ---------------- */
-export function PostCard({ p, i = 0, big = false }) {
+export function PostCard({ p, i = 0 }) {
   return (
-    <a href={postHref(p.h)} className={"pc" + (big ? " big" : "")} style={{ "--i": i }}>
+    <a href={postHref(p.h)} className="pc" style={{ "--i": i }}>
       <span className="pc-img">
         <img src={p.img} alt="" loading="lazy" />
         <span className="pc-kind">{p.kind}</span>
       </span>
       <span className="pc-meta">{fmtDate(p.date)} <i /> {p.mins} min read</span>
       <h3>{p.t}</h3>
-      {big && <p>{p.desc}</p>}
       <span className="pc-foot">{AREA_LABEL(p.area)} <Arrow /></span>
     </a>
   );
@@ -82,7 +81,7 @@ export function BlogIndex() {
             </div>
           ) : (
             <div className="pc-grid" key={kind + area + q}>
-              {grid.slice(0, n).map((p, i) => <PostCard key={p.h} p={p} i={i % STEP} big={!filtered && i < 2} />)}
+              {grid.slice(0, n).map((p, i) => <PostCard key={p.h} p={p} i={i % STEP} />)}
             </div>
           )}
           {grid.length > n && (
